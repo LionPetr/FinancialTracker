@@ -1,0 +1,13 @@
+{
+  "name": "financial-tracker",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx expo export -p web",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
