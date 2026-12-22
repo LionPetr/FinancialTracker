@@ -6,7 +6,7 @@ import { useTransactions } from '@/context/TransactionContext';
 import { formatMoney } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 
@@ -31,7 +31,7 @@ export default function AddExpenseScreen() {
         border: theme.border,
         placeholder: theme.placeholder,
     };
-    const amountInputRef = useRef<TextInput>(null);
+    const amountInputRef = useRef<ComponentRef<typeof TextInput>>(null);
     const [amountCents, setAmountCents] = useState(0);
     const [note, setNote] = useState('');
     const { scope: scopeParam } = useLocalSearchParams<{ scope?: string | string[] }>();

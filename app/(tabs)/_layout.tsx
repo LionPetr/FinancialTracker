@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Pressable, Text } from 'react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const colorScheme = useColorScheme() ?? 'light';
   const { signOut } = useAuth();
 
   return (
@@ -26,20 +26,7 @@ export default function TabLayout() {
       }}>
       <Tabs.Screen
         name="JointScreen"
-        options={{
-          title: 'Joint',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="PersonalScreen"
@@ -48,9 +35,26 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
+                ios: 'wallet.pass.fill',
+                android: 'account_balance_wallet',
+                web: 'account_balance_wallet',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="ExpenseDistributionScreen"
+        options={{
+          title: 'Expense Settings',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'chart.bar.fill',
+                android: 'bar_chart',
+                web: 'bar_chart',
               }}
               tintColor={color}
               size={28}

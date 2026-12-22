@@ -59,12 +59,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         refreshHousehold();
     }, [refreshHousehold]);
+
     useEffect(() => {
         supabase.auth.getSession().then(({ data }) => {
             setSession(data.session);
             setLoading(false);
         });
-
         const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
             setSession(newSession);
         });

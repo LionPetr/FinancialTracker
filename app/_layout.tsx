@@ -7,6 +7,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { ProfileProvider } from '@/context/ProfileContext';
 import { TransactionContextProvider } from '@/context/TransactionContext';
 
 export {
@@ -51,9 +52,11 @@ function RootLayoutNav() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AuthProvider>
-        <TransactionContextProvider>
-          <RootNavigator />
-        </TransactionContextProvider>
+        <ProfileProvider>
+          <TransactionContextProvider>
+            <RootNavigator />
+          </TransactionContextProvider>
+        </ProfileProvider>
       </AuthProvider>
     </ThemeProvider>
   );

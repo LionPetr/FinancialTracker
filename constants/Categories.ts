@@ -5,8 +5,9 @@ export const Categories = [
     { id: 'activities', label: 'Activities', color: '#FFE47A', icon: 'ferris-wheel' },    //yellow
     { id: 'health', label: 'Health', color: '#95FF7A', icon: 'heart-pulse' },            //green
     { id: 'shopping', label: 'Shopping', color: '#E47AFF', icon: 'shopping' },        //purple
-    { id: 'other', label: 'Other', color: '#666666', icon: 'robot-confused' }               //grey
-] as const;
+    { id: 'other', label: 'Other', color: '#666666', icon: 'robot-confused' },               //grey
+    { id: 'savings', label: 'Savings', color: '#D4AF37', icon: 'chart-timeline-variant-shimmer' }
+] as const;     
 
 export type CategoryId = (typeof Categories)[number]['id'];
 
