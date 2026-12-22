@@ -8,29 +8,57 @@ import { Keyboard, Pressable, StyleSheet, TextInput } from 'react-native';
 export default function ExpenseDistributionScreen() {
 
     const { profile, updateMonthlyIncome } = useProfile();
-
-    const [monthlyIncomeCents, setMonthlyIncomeCents] = useState(0);
     const [monthlyIncomeChanged, setMonthlyIncomeChanged] = useState(false);
+    const [incomeInput, setIncomeInput] = useState('');
 
     const handleIncomeChange = (text: string) => {
-        const digits = text.replace(/\D/g, '');
-        setMonthlyIncomeCents(parseInt(digits || '0', 10));
-        setMonthlyIncomeChanged(true)
+        setIncomeInput(formatIncomeInput(text));
+        setMonthlyIncomeChanged(true);
     };
 
     const handleIncomeSave = async () => {
         setMonthlyIncomeChanged(false);
-        const { error } = await updateMonthlyIncome(Number(monthlyIncomeCents));
+        const { error } = await updateMonthlyIncome(incomeInputToCents(incomeInput));
         if (error) {
             console.error('Error fetching monthly income:', error.message);
             return;
         }
+    }
 
+    function incomeInputToCents(text: string) {
+        const cleaned = text.replace(/,/g, '');
+        if (!cleaned) return 0;
+        const [whole = '0', frac = ''] = cleaned.split('.');
+        const dollars = parseInt(whole || '0', 10);
+        const centsPart = parseInt((frac + '00').slice(0, 2), 10);
+        return dollars * 100 + centsPart;
+    }
+
+    function formatIncomeInput(text: string) {
+        const cleaned = text.replace(/[^\d.]/g, '');
+        const firstDot = cleaned.indexOf('.');
+        const raw =
+            firstDot === -1
+                ? cleaned
+                : cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, '').slice(0, 2);
+        const [whole = '', frac] = raw.split('.');
+        const withCommas = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        if (raw.includes('.')) return `${withCommas}.${frac ?? ''}`;
+        return withCommas;
+    }
+
+    function centsToIncomeInput(cents: number) {
+        if (cents === 0) return '';
+        const dollars = Math.floor(cents / 100);
+        const frac = cents % 100;
+        const whole = String(dollars).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        if (frac === 0) return whole;
+        return `${whole}.${String(frac).padStart(2, '0')}`;
     }
 
     useEffect(() => {
         if (profile && !monthlyIncomeChanged) {
-            setMonthlyIncomeCents(profile.monthly_income_cents ?? 0);
+            setIncomeInput(centsToIncomeInput(profile.monthly_income_cents ?? 0));
         }
     }, [profile]);
 
@@ -43,8 +71,8 @@ export default function ExpenseDistributionScreen() {
                     <View style={styles.inputBox}>
                         <Text style={styles.prefix}>$</Text>
                         <TextInput style={styles.input}
-                            keyboardType="number-pad"
-                            value={monthlyIncomeCents === 0 ? '' : String(monthlyIncomeCents)}
+                            keyboardType="decimal-pad"
+                            value={incomeInput}
                             onChangeText={handleIncomeChange}
                         />
                     </View>
